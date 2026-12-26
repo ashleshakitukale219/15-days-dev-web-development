@@ -10,6 +10,30 @@ function renderHome() {
 
   const grid = document.querySelector('#events');
   const template = document.querySelector('#card');
+  const search = document.querySelector('#event-search');
+
+search.addEventListener('input', () => {
+  const query = search.value.toLowerCase();
+  grid.innerHTML = '';
+
+  const filteredEvents = events.filter(event =>
+    event.title.toLowerCase().includes(query) ||
+    event.category.toLowerCase().includes(query) ||
+    event.venue.toLowerCase().includes(query)
+  );
+
+  for (const event of filteredEvents) {
+    const card = template.content.firstElementChild.cloneNode(true);
+    card.href = detailsUrl(event);
+    card.querySelector('img').src = 'assets/' + event.id + '.svg';
+    card.querySelector('.date').textContent = event.date;
+    card.querySelector('.category').textContent = event.category;
+    card.querySelector('h3').textContent = event.title;
+    card.querySelector('.time').textContent = event.time;
+    card.querySelector('.venue').textContent = event.venue;
+    grid.append(card);
+  }
+});
 
   for (const event of events) {
     const card = template.content.firstElementChild.cloneNode(true);
