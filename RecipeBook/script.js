@@ -31,8 +31,11 @@ function filter(category) {
     for (const button of byId('filters').children) button.setAttribute('aria-pressed', button.textContent === category)
     const grid = byId('cards')
     grid.replaceChildren()
+    const query = byId('recipeSearch').value.trim().toLowerCase();
     for (const item of recipes) {
         if (category !== 'All' && item.category !== category) continue
+        if (category !== 'All' && item.category !== category) continue;
+if (!item.name.toLowerCase().includes(query)) continue;
         const card = element('article')
         card.className = 'card'
         const body = element('div')
@@ -70,3 +73,9 @@ function extraDetails(item) {
     list('Method', item.instructions, true)
 }
 byId('open').onclick = () => describe(recipes[0])
+byId('recipeSearch').addEventListener('input', () => {
+    const activeButton = [...byId('filters').children]
+        .find(button => button.getAttribute('aria-pressed') === 'true');
+
+    filter(activeButton ? activeButton.textContent : 'All');
+});
