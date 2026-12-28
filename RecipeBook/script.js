@@ -12,6 +12,7 @@ function photo(item) {
     image.src = item.image
     image.alt = item.name + ' illustration'
     return image
+
 }
 
 function list(title, entries, ordered = false) {
